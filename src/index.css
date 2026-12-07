@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+    background-color: #04120c;
+    color: #f1f5f9;
+    overflow-x: hidden;
+  }
+
+  body {
+    background: linear-gradient(180deg, #04120c 0%, #071e14 50%, #04120c 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    background: linear-gradient(145deg, rgba(10, 42, 28, 0.72), rgba(4, 18, 12, 0.85));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(34, 197, 94, 0.22);
+    box-shadow: 0 10px 35px -10px rgba(0, 0, 0, 0.6);
+  }
+
+  .glass-card-hover {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .glass-card-hover:hover {
+    border-color: rgba(74, 222, 128, 0.45);
+    box-shadow: 0 16px 40px -12px rgba(34, 197, 94, 0.2);
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #fef08a 0%, #facc15 45%, #eab308 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-green {
+    background: linear-gradient(135deg, #86efac 0%, #22c55e 60%, #16a34a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-grid-pattern {
+    background-image:
+      linear-gradient(to right, rgba(34, 197, 94, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(34, 197, 94, 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+}
+
+/* Custom scrollbar nhẹ nhàng đồng bộ dark theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #04120c;
+}
+::-webkit-scrollbar-thumb {
+  background: #14432d;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #22c55e;
+}
+
+/* =========================================================
+   LIGHT THEME OVERRIDES (html.theme-light)
+   Giữ nguyên nhận diện xanh ngọc + vàng ấm nhưng nền sáng, dễ đọc
+   ========================================================= */
+html.theme-light,
+html.theme-light body {
+  background: linear-gradient(180deg, #f3faf6 0%, #eaf5ef 50%, #f5fbf8 100%) !important;
+  color: #062417 !important;
+}
+
+html.theme-light .glass-card {
+  background: rgba(255, 255, 255, 0.88) !important;
+  border-color: rgba(16, 185, 129, 0.25) !important;
+  box-shadow: 0 12px 32px -10px rgba(6, 78, 59, 0.12) !important;
+}
+
+html.theme-light .glass-card-hover:hover {
+  border-color: rgba(5, 150, 105, 0.45) !important;
+  box-shadow: 0 18px 36px -12px rgba(5, 150, 105, 0.18) !important;
+}
+
+/* Chữ trắng -> xanh đen đậm trên nền sáng */
+html.theme-light .text-white {
+  color: #062417 !important;
+}
+
+html.theme-light .text-slate-100,
+html.theme-light .text-slate-200 {
+  color: #163828 !important;
+}
+
+html.theme-light .text-slate-300 {
+  color: #2f5241 !important;
+}
+
+html.theme-light .text-slate-400 {
+  color: #4b6b5b !important;
+}
+
+/* Điểm nhấn xanh & vàng chuyển sang sắc độ đậm hơn để tương phản tốt trên nền trắng */
+html.theme-light .text-green-300,
+html.theme-light .text-green-400,
+html.theme-light .text-emerald-300 {
+  color: #047857 !important;
+}
+
+html.theme-light .text-yellow-300,
+html.theme-light .text-yellow-200,
+html.theme-light .text-yellow-100 {
+  color: #b45309 !important;
+}
+
+html.theme-light .text-gradient-gold {
+  background: linear-gradient(135deg, #b45309 0%, #d97706 50%, #a16207 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+/* Nền tối phụ bên trong các card/form/navbar -> nền sáng dịu */
+html.theme-light [class*='bg-[#04120c]'],
+html.theme-light [class*='bg-[#03100a]'],
+html.theme-light [class*='bg-[#030d09]'],
+html.theme-light [class*='bg-[#071d14]'] {
+  background-color: rgba(240, 250, 245, 0.92) !important;
+}
+
+html.theme-light input,
+html.theme-light select {
+  background-color: #ffffff !important;
+  color: #062417 !important;
+  border-color: rgba(16, 185, 129, 0.35) !important;
+}
+
+html.theme-light input::placeholder {
+  color: #6b8778 !important;
+}
+
+html.theme-light .bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(5, 150, 105, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(5, 150, 105, 0.08) 1px, transparent 1px);
+}
