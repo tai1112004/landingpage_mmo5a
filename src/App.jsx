@@ -3,6 +3,7 @@ import { MotionConfig } from 'framer-motion';
 import { useTheme } from './hooks/useTheme';
 import AmbientBackground from './components/AmbientBackground';
 import AnnouncementBar from './components/AnnouncementBar';
+import StarlightCursor from './components/StarlightCursor';
 import RegistrationModal from './components/RegistrationModal';
 import StickyCta from './components/StickyCta';
 import NavbarSection from './sections/NavbarSection';
@@ -95,7 +96,8 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen overflow-x-hidden">
-        <AmbientBackground />
+        <AmbientBackground theme={theme} />
+        <StarlightCursor enabled={theme === 'dark'} />
 
         {/* Thanh thông báo khan hiếm ghim trên cùng */}
         <AnnouncementBar onOpenModal={handleOpenModal} />

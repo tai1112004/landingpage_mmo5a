@@ -120,41 +120,43 @@ export default function SocialProofSection() {
           </div>
         </div>
 
-        {/* Bộ ảnh chụp tin nhắn phản hồi thực tế */}
-        <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-          {SOCIAL_PROOF_DATA.feedbackGallery.map((item, idx) => (
-            <motion.button
-              key={item.id}
-              type="button"
-              onClick={() => setLightboxItem(item)}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.4, delay: idx * 0.06 }}
-              whileHover={{ y: -4 }}
-              className="glass-card glass-card-hover group flex flex-col overflow-hidden rounded-2xl p-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400"
-            >
-              <div className="relative aspect-[9/15] w-full overflow-hidden rounded-xl border border-green-500/20 bg-[#04120c]">
-                <img
-                  src={item.imageUrl}
-                  alt={`Phản hồi của học viên ${item.student}`}
-                  width={360}
-                  height={600}
-                  loading="lazy"
-                  className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
-                />
-                <span className="absolute bottom-2 right-2 flex h-8 w-8 items-center justify-center rounded-full bg-[#04120c]/80 text-yellow-300 opacity-90 ring-1 ring-yellow-400/40 transition-transform group-hover:scale-110">
-                  <ZoomIn className="h-4 w-4" />
-                </span>
-              </div>
-              <div className="mt-2.5 px-1 pb-1">
-                <p className="text-xs font-bold text-white sm:text-sm">{item.student}</p>
-                <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-slate-400">
-                  {item.caption}
-                </p>
-              </div>
-            </motion.button>
-          ))}
+        {/* Bộ ảnh chụp tin nhắn phản hồi thực tế: chạy ngang vô hạn, di chuột vào là dừng */}
+        <div className="marquee-wrapper relative mt-8 overflow-hidden py-2">
+          <div
+            className={`marquee-track gap-4 ${lightboxItem ? 'is-paused' : ''}`}
+          >
+            {[...SOCIAL_PROOF_DATA.feedbackGallery, ...SOCIAL_PROOF_DATA.feedbackGallery].map(
+              (item, idx) => (
+                <button
+                  key={`${item.id}-${idx}`}
+                  type="button"
+                  onClick={() => setLightboxItem(item)}
+                  aria-label={`Xem phản hồi của ${item.student}`}
+                  className="glass-card glass-card-hover group flex w-[180px] shrink-0 flex-col overflow-hidden rounded-2xl p-2.5 text-left transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 sm:w-[220px]"
+                >
+                  <div className="relative aspect-[9/15] w-full overflow-hidden rounded-xl border border-green-500/20 bg-[#04120c]">
+                    <img
+                      src={item.imageUrl}
+                      alt={`Phản hồi của học viên ${item.student}`}
+                      width={220}
+                      height={366}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                    />
+                    <span className="absolute bottom-2 right-2 flex h-8 w-8 items-center justify-center rounded-full bg-[#04120c]/80 text-yellow-300 opacity-90 ring-1 ring-yellow-400/40 transition-transform group-hover:scale-110">
+                      <ZoomIn className="h-4 w-4" />
+                    </span>
+                  </div>
+                  <div className="mt-2.5 px-1 pb-1">
+                    <p className="text-xs font-bold text-white sm:text-sm">{item.student}</p>
+                    <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-slate-400">
+                      {item.caption}
+                    </p>
+                  </div>
+                </button>
+              )
+            )}
+          </div>
         </div>
       </div>
 

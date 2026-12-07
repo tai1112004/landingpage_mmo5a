@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Moon, Sun } from 'lucide-react';
 import { COURSE_CONFIG } from '../data/courseData';
 import { useScrollDirection } from '../hooks/useScrollDirection';
@@ -66,19 +66,36 @@ export default function NavbarSection({ onOpenModal, theme, onToggleTheme }) {
             onClick={onToggleTheme}
             aria-label={theme === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
             title={theme === 'dark' ? 'Xem giao diện sáng' : 'Quay lại giao diện tối'}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-green-500/30 bg-green-500/10 px-3 py-2 text-xs font-semibold text-green-300 transition-colors hover:border-yellow-400/50 hover:text-yellow-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400"
+            className="inline-flex min-h-[40px] items-center gap-1.5 overflow-hidden rounded-xl border border-green-500/30 bg-green-500/10 px-3 py-2 text-xs font-semibold text-green-300 transition-colors hover:border-yellow-400/50 hover:text-yellow-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400"
           >
-            {theme === 'dark' ? (
-              <>
-                <Sun className="h-4 w-4 text-yellow-300" />
-                <span className="hidden sm:inline">Sáng</span>
-              </>
-            ) : (
-              <>
-                <Moon className="h-4 w-4" />
-                <span className="hidden sm:inline">Tối</span>
-              </>
-            )}
+            <span className="relative flex h-4 w-4 items-center justify-center overflow-hidden">
+              <AnimatePresence mode="wait" initial={false}>
+                {theme === 'dark' ? (
+                  <motion.span
+                    key="sun"
+                    initial={{ y: 14, opacity: 0, rotate: 25 }}
+                    animate={{ y: 0, opacity: 1, rotate: 0 }}
+                    exit={{ y: -14, opacity: 0, rotate: -25 }}
+                    transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                    className="inline-flex"
+                  >
+                    <Sun className="h-4 w-4 text-yellow-300" />
+                  </motion.span>
+                ) : (
+                  <motion.span
+                    key="moon"
+                    initial={{ y: 14, opacity: 0, rotate: 25 }}
+                    animate={{ y: 0, opacity: 1, rotate: 0 }}
+                    exit={{ y: -14, opacity: 0, rotate: -25 }}
+                    transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                    className="inline-flex"
+                  >
+                    <Moon className="h-4 w-4" />
+                  </motion.span>
+                )}
+              </AnimatePresence>
+            </span>
+            <span className="hidden sm:inline">{theme === 'dark' ? 'Sáng' : 'Tối'}</span>
           </button>
 
           <button

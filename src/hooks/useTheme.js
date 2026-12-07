@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const THEME_STORAGE_KEY = 'mmo5a_theme';
 
 /**
- * Hook quản lý giao diện Tối (dark) / Sáng (light) để dễ dàng chuyển đổi & so sánh.
+ * Hook quản lý giao diện Tối (dark) / Sáng (light) với hiệu ứng chuyển màu mượt mà.
  */
 export function useTheme() {
   const [theme, setTheme] = useState(() => {
@@ -14,6 +14,8 @@ export function useTheme() {
       return 'dark';
     }
   });
+
+  const transitionTimerRef = useRef(null);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -30,7 +32,20 @@ export function useTheme() {
     }
   }, [theme]);
 
+  useEffect(() => {
+    return () => {
+      if (transitionTimerRef.current) clearTimeout(transitionTimerRef.current);
+    };
+  }, []);
+
   const toggleTheme = () => {
+    const root = document.documentElement;
+    root.classList.add('theme-transitioning');
+    if (transitionTimerRef.current) clearTimeout(transitionTimerRef.current);
+    transitionTimerRef.current = setTimeout(() => {
+      root.classList.remove('theme-transitioning');
+    }, 780);
+
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
 

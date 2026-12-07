@@ -3,12 +3,18 @@ import { motion } from 'framer-motion';
 /**
  * Nền động tinh tế: lưới mờ + các đốm sáng emerald/vàng trôi chậm bằng transform & opacity (60fps).
  */
-export default function AmbientBackground() {
+export default function AmbientBackground({ theme = 'dark' }) {
   return (
     <div
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#04120c]"
     >
+      {/* Lớp nền sáng chuyển opacity mượt mà (vì CSS không transition trực tiếp linear-gradient) */}
+      <div
+        className={`absolute inset-0 bg-gradient-to-b from-[#f4faf7] via-[#eaf5ef] to-[#f6fbf8] transition-opacity duration-700 ease-out ${
+          theme === 'light' ? 'opacity-100' : 'opacity-0'
+        }`}
+      />
       {/* Lưới kỹ thuật mờ */}
       <div className="absolute inset-0 bg-grid-pattern opacity-40" />
 

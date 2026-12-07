@@ -21,7 +21,7 @@ export default function MidCtaBannerSection({ onOpenModal }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.5 }}
-          className="glass-card flex flex-col items-center justify-between gap-6 rounded-3xl border-yellow-400/35 bg-gradient-to-r from-[#0a2a1c]/90 via-[#071d14]/90 to-[#0a2a1c]/90 p-6 shadow-glow-gold sm:p-8 lg:flex-row"
+          className="glass-card flex flex-col items-center justify-between gap-6 rounded-3xl border-yellow-400/35 p-6 shadow-glow-gold sm:p-8 lg:flex-row"
         >
           <div className="text-center lg:text-left">
             <div className="inline-flex items-center gap-2 rounded-full border border-yellow-400/40 bg-yellow-400/15 px-3 py-1 text-xs font-bold text-yellow-300">

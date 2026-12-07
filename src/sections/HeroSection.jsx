@@ -64,9 +64,9 @@ export default function HeroSection({ onOpenModal }) {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-4 flex flex-wrap items-center gap-2 text-base font-semibold text-green-300 sm:text-lg"
+            className="mt-4 flex items-start gap-2 text-base font-semibold leading-snug text-green-300 sm:items-center sm:text-lg"
           >
-            <MapPin className="h-5 w-5 shrink-0 text-yellow-400" />
+            <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-yellow-400 sm:mt-0" />
             <span>{HERO_DATA.subHeadline}</span>
           </motion.p>
 
