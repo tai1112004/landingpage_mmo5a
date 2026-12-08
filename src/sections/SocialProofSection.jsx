@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Quote, X, ZoomIn } from 'lucide-react';
+import { ChevronLeft, ChevronRight, MapPin, Monitor, Quote, X, ZoomIn } from 'lucide-react';
 import { SOCIAL_PROOF_DATA } from '../data/courseData';
 import SectionHeader from '../components/SectionHeader';
 
@@ -120,6 +120,78 @@ export default function SocialProofSection() {
           </div>
         </div>
 
+        {/* Hình ảnh lớp học thực tế (Offline Hà Đông & Online) */}
+        <div className="mt-10">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-base font-extrabold text-white sm:text-lg">
+              Không khí lớp học thực tế (Offline Hà Đông & Online)
+            </h3>
+            <span className="text-xs font-medium text-green-300">
+              Bấm vào ảnh để xem rõ chi tiết
+            </span>
+          </div>
+
+          <div className="grid gap-5 md:grid-cols-3">
+            {SOCIAL_PROOF_DATA.classPhotos.map((photo, idx) => {
+              const isOffline = photo.mode.includes('Offline');
+              return (
+                <motion.button
+                  key={photo.id}
+                  type="button"
+                  onClick={() =>
+                    setLightboxItem({
+                      imageUrl: photo.imageUrl,
+                      student: photo.title,
+                      caption: photo.caption,
+                    })
+                  }
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.45, delay: idx * 0.08 }}
+                  whileHover={{ y: -5 }}
+                  className="glass-card glass-card-hover group flex flex-col overflow-hidden rounded-2xl p-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400"
+                >
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-green-500/20 bg-[#04120c]">
+                    <img
+                      src={photo.imageUrl}
+                      alt={photo.title}
+                      width={480}
+                      height={300}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                    <span
+                      className={`absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-extrabold shadow-sm ${
+                        isOffline
+                          ? 'bg-yellow-400 text-[#04120c]'
+                          : 'border border-green-400/50 bg-[#04120c]/85 text-green-300'
+                      }`}
+                    >
+                      {isOffline ? (
+                        <MapPin className="h-3 w-3" />
+                      ) : (
+                        <Monitor className="h-3 w-3" />
+                      )}
+                      {photo.mode}
+                    </span>
+                    <span className="absolute bottom-2.5 right-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-[#04120c]/80 text-yellow-300 ring-1 ring-yellow-400/40 transition-transform group-hover:scale-110">
+                      <ZoomIn className="h-4 w-4" />
+                    </span>
+                  </div>
+
+                  <div className="mt-3 px-1 pb-1">
+                    <p className="text-sm font-bold text-white">{photo.title}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-400">
+                      {photo.caption}
+                    </p>
+                  </div>
+                </motion.button>
+              );
+            })}
+          </div>
+        </div>
+
         {/* Bộ ảnh chụp tin nhắn phản hồi thực tế: chạy ngang vô hạn, di chuột vào là dừng */}
         <div className="marquee-wrapper relative mt-8 overflow-hidden py-2">
           <div
@@ -181,7 +253,7 @@ export default function SocialProofSection() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.94 }}
               transition={{ duration: 0.25 }}
-              className="relative z-10 max-h-[90vh] max-w-md overflow-hidden rounded-2xl border border-green-500/30 bg-[#04120c] p-3 shadow-2xl"
+              className="relative z-10 max-h-[90vh] max-w-3xl overflow-hidden rounded-2xl border border-green-500/30 bg-[#04120c] p-3 shadow-2xl"
             >
               <button
                 type="button"

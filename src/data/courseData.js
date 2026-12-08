@@ -330,6 +330,29 @@ export const SOCIAL_PROOF_DATA = {
       caption: 'Nắm trọn luồng triển khai sản phẩm thực tế từ đầu đến cuối',
     },
   ],
+  classPhotos: [
+    {
+      id: 'class-offline-1',
+      mode: 'Offline Hà Đông',
+      imageUrl: '/class-photos/offline-hadong.jpg',
+      title: 'Lớp Offline trực tiếp tại Hà Đông',
+      caption: 'Kèm sát từng bạn trên laptop: tối ưu web, Cloudflare & tư duy dữ liệu',
+    },
+    {
+      id: 'class-online-1',
+      mode: 'Lớp Online',
+      imageUrl: '/class-photos/online-1.jpg',
+      title: 'Buổi học Online qua Google Meet',
+      caption: 'Chia sẻ màn hình hướng dẫn kiến trúc hệ thống & vận hành trực tiếp',
+    },
+    {
+      id: 'class-online-2',
+      mode: 'Lớp Online',
+      imageUrl: '/class-photos/online-2.jpg',
+      title: 'Tương tác 1-1 & sửa bài ngay trên lớp',
+      caption: 'Học viên ở xa vẫn được kèm sát, hỏi đáp và kiểm tra màn hình trực tiếp',
+    },
+  ],
 };
 
 // Giảng viên (Section 9)
